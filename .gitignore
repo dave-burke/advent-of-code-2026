@@ -1,0 +1,14 @@
+# Ignore Gradle project-specific cache directory
+.gradle
+
+# Ignore Gradle cache db
+kls_database.db
+
+# Ignore Gradle build output directory
+build
+bin
+
+# Eclipse project files
+.classpath
+.project
+.settings
