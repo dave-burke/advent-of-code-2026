@@ -2,12 +2,24 @@
 
 set -e
 
+YEAR=2025
 DAY="$1"
-ZERO_DAY=`printf %02d ${DAY}`
+ZERO_DAY=$(printf %02d ${DAY})
 SRC_DIR="app/src/main/kotlin/aoc/day${ZERO_DAY}"
-mkdir "${SRC_DIR}"
+mkdir -pv "${SRC_DIR}"
 
-echo "package aoc.day${ZERO_DAY}
+PUZZLE_DIR="app/src/main/resources/day${ZERO_DAY}"
+PUZZLE_FILE="${PUZZLE_DIR}/puzzle.txt"
+mkdir -pv "${PUZZLE_DIR}"
+
+if [[ ! -r "${PUZZLE_FILE}" ]]; then
+	curl "https://adventofcode.com/${YEAR}/day/${DAY}" | pandoc -f html -t markdown_github >"${PUZZLE_FILE}"
+fi
+
+DAY_SOURCE="${SRC_DIR}/Day${ZERO_DAY}.kt"
+
+if [[ ! -r "${DAY_SOURCE}" ]]; then
+	echo "package aoc.day${ZERO_DAY}
 
 import aoc.Day
 
@@ -22,12 +34,16 @@ object Day${ZERO_DAY}: Day {
 	}
 
 }
-" > "${SRC_DIR}/Day${ZERO_DAY}.kt"
+" >"${DAY_SOURCE}"
+fi
 
-TST_DIR="app/src/test/kotlin/aoc/day${ZERO_DAY}"
-mkdir "${TST_DIR}"
+TEST_DIR="app/src/test/kotlin/aoc/day${ZERO_DAY}"
+TEST_SOURCE="${TEST_DIR}/Day${ZERO_DAY}Test.kt"
 
-echo "package aoc.day${ZERO_DAY}
+mkdir -pv "${TEST_DIR}"
+
+if [[ ! -r "${TEST_SOURCE}" ]]; then
+	echo "package aoc.day${ZERO_DAY}
 
 import aoc.AocTestUtil
 import aoc.inputForDay
@@ -64,6 +80,7 @@ class Day${ZERO_DAY}Test {
 	}
 
 }
-" > "${TST_DIR}/Day${ZERO_DAY}Test.kt"
+" >"${TEST_SOURCE}"
+fi
 
 $EDITOR app/src/main/kotlin/aoc/App.kt
