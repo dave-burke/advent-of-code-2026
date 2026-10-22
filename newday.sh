@@ -66,4 +66,4 @@ class Day${ZERO_DAY}Test {
 }
 " > "${TST_DIR}/Day${ZERO_DAY}Test.kt"
 
-vim app/src/main/kotlin/aoc/App.kt
+$EDITOR app/src/main/kotlin/aoc/App.kt

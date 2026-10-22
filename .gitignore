@@ -12,3 +12,7 @@ bin
 .classpath
 .project
 .settings
+
+# Ignore AOC input files and puzzle descriptions
+input.txt
+puzzle.txt
