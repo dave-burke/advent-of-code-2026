@@ -4,7 +4,7 @@ import kotlin.test.assertEquals
 
 class AocTestUtil(private val day: Day) {
 
-	fun testPart1(input: List<String>, expected: String) {
+	fun testPart1(input: String, expected: String) {
 		// Given the input
 
 		// When
@@ -14,7 +14,7 @@ class AocTestUtil(private val day: Day) {
 		assertEquals(expected, result)
 	}
 
-	fun testPart2(input: List<String>, expected: String) {
+	fun testPart2(input: String, expected: String) {
 		// Given the input
 
 		// When
