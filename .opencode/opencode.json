@@ -1,0 +1,15 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    {
+      "action": "read",
+      "resource": "src/main/resources/cookie.txt",
+      "effect": "deny"
+    },
+    {
+      "action": "edit",
+      "resource": "src/main/resources/cookie.txt",
+      "effect": "deny"
+    }
+  ]
+}
