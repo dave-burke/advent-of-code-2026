@@ -19,10 +19,10 @@ import kotlin.io.path.createDirectories
 import kotlin.io.path.exists
 import kotlin.streams.toList
 
-const val YEAR = 2025
+const val YEAR = 2026
 const val BASE_URI = "https://adventofcode.com"
 const val COOKIE_FILE_NAME = "cookie.txt"
-val RESOURCES_PATH: Path = Path.of("src/main/resources/")
+val MAIN_PATH: Path = Path.of("src/main/")
 const val INPUT_FILE_NAME = "input.txt"
 
 fun inputForDay(day: Int): String {
@@ -42,7 +42,7 @@ private fun readInputFile(day: Int): String? {
 }
 
 private fun downloadInputAndSave(day: Int): String {
-	if (!RESOURCES_PATH.exists()) throw IllegalStateException("No directory at $RESOURCES_PATH")
+	if (!MAIN_PATH.exists()) throw IllegalStateException("No directory at $MAIN_PATH")
 
 	val uri = URI.create("$BASE_URI/$YEAR/day/$day/input")
 	val client = HttpClient.newBuilder().build()
@@ -51,7 +51,7 @@ private fun downloadInputAndSave(day: Int): String {
 	if (response.statusCode() != 200) {
 		throw IOException("Download of input for day $day failed: ${response.statusCode()}")
 	}
-	val dayPath = RESOURCES_PATH.resolve("day${padded(day)}")
+	val dayPath = MAIN_PATH.resolve("resources/day${padded(day)}")
 	dayPath.createDirectories()
 	Files.writeString(dayPath.resolve(INPUT_FILE_NAME), body, StandardCharsets.UTF_8)
 	return body

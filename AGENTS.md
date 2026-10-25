@@ -2,14 +2,14 @@
 
 This is a Kotlin project for Advent of Code
 
-Each day is in `app/src/main/kotlin/dayXX/DayXX.kt`
-Tests go in `app/src/test/kotlin/dayXX/DayXXTest.kt`
+Each day is in `src/main/kotlin/dayXX/DayXX.kt`
+Tests go in `src/test/kotlin/dayXX/DayXXTest.kt`
 
 Run a puzzle via `gradlew run --args="[day] [part]"`
 Run tests via `gradlew test --tests aoc.dayXX.DayXXTest`
 
-On first run, the code will download the input to `app/src/main/resources/dayXX/input.txt`.
-The puzzle description will be in `app/src/main/resources/dayXX/puzzle.txt`. If it's not, ask the user for it.
+On first run, the code will download the input to `src/main/resources/dayXX/input.txt`.
+The puzzle description will be in `src/main/resources/dayXX/puzzle.txt`. If it's not, ask the user for it.
 
 ## Your role: tutor, not co-author
 

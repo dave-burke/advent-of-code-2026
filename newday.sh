@@ -2,13 +2,18 @@
 
 set -e
 
-YEAR=2025
+if [[ $# == 0 ]]; then
+	echo "Usage: newday.sh [daynum]"
+	exit 1
+fi
+
+YEAR=2026
 DAY="$1"
 ZERO_DAY=$(printf %02d ${DAY})
-SRC_DIR="app/src/main/kotlin/aoc/day${ZERO_DAY}"
+SRC_DIR="src/main/kotlin/aoc/day${ZERO_DAY}"
 mkdir -pv "${SRC_DIR}"
 
-PUZZLE_DIR="app/src/main/resources/day${ZERO_DAY}"
+PUZZLE_DIR="src/main/resources/day${ZERO_DAY}"
 PUZZLE_FILE="${PUZZLE_DIR}/puzzle.txt"
 mkdir -pv "${PUZZLE_DIR}"
 
@@ -37,7 +42,7 @@ object Day${ZERO_DAY}: Day {
 " >"${DAY_SOURCE}"
 fi
 
-TEST_DIR="app/src/test/kotlin/aoc/day${ZERO_DAY}"
+TEST_DIR="src/test/kotlin/aoc/day${ZERO_DAY}"
 TEST_SOURCE="${TEST_DIR}/Day${ZERO_DAY}Test.kt"
 
 mkdir -pv "${TEST_DIR}"
@@ -83,4 +88,4 @@ class Day${ZERO_DAY}Test {
 " >"${TEST_SOURCE}"
 fi
 
-$EDITOR app/src/main/kotlin/aoc/App.kt
+$EDITOR src/main/kotlin/aoc/App.kt
