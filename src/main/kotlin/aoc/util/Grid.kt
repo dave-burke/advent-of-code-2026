@@ -1,0 +1,70 @@
+package aoc.util
+
+import java.util.function.Predicate
+
+data class Grid(val input: String) {
+	val rows: Array<CharArray> = input.splitLines().map { it.toCharArray() }.toTypedArray()
+
+	fun inBounds(p: Point): Boolean {
+		return 0 <= p.row && p.row < rows.size
+			&& 0 <= p.col && p.col < rows[p.row].size
+	}
+
+	fun get(p: Point): Char? {
+		if (inBounds(p)) {
+			return rows[p.row][p.col]
+		}
+		return null
+	}
+
+	fun set(p: Point, value: Char) {
+		require(inBounds(p))
+		rows[p.row][p.col] = value
+	}
+
+	fun row(i: Int): CharArray {
+		return rows[i]
+	}
+
+	fun col(i: Int): CharArray {
+		return rows.map { col -> col[i] }.toCharArray()
+	}
+
+	fun find(value: Char, predicate: (Char) -> Boolean = { it == value }): Point? {
+		for ([rowIndex, row] in rows.withIndex()) {
+			for ([colIndex, colValue] in row.withIndex()) {
+				if (predicate.invoke(colValue)) {
+					return Point(rowIndex, colIndex)
+				}
+			}
+		}
+		return null
+	}
+
+	fun neighbors4(p: Point): Array<Point> {
+		return listOf(
+			p.add(-1, 0),
+			p.add(0, 1),
+			p.add(1, 0),
+			p.add(0, -1),
+		)
+			.filter { inBounds(it) }
+			.toTypedArray()
+	}
+
+	fun neighbors8(p: Point): Array<Point> {
+		return listOf(
+			p.add(-1, 0),
+			p.add(-1, 1),
+			p.add(0, 1),
+			p.add(1, 1),
+			p.add(1, 0),
+			p.add(1, -1),
+			p.add(0, -1),
+			p.add(-1, -1),
+		)
+			.filter { inBounds(it) }
+			.toTypedArray()
+	}
+
+}
