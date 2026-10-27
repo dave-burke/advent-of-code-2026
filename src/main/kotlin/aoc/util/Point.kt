@@ -22,4 +22,13 @@ data class Point(val row: Int, val col: Int) {
 	fun manhattanDistance(other: Point): Int {
 		return abs(row - other.row) + abs(col - other.col)
 	}
+
+	fun go(dir: Direction): Point {
+		return when (dir) {
+			Direction.NORTH -> this.add(-1, 0)
+			Direction.WEST -> this.add(0, 1)
+			Direction.SOUTH -> this.add(1, 0)
+			Direction.EAST -> this.add(0, -1)
+		}
+	}
 }
