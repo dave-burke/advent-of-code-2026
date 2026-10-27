@@ -41,7 +41,7 @@ data class Grid(val input: String) {
 		return null
 	}
 
-	fun neighbors4(p: Point): Array<Point> {
+	fun neighbors4(p: Point): List<Point> {
 		return listOf(
 			p.add(-1, 0),
 			p.add(0, 1),
@@ -49,10 +49,9 @@ data class Grid(val input: String) {
 			p.add(0, -1),
 		)
 			.filter { inBounds(it) }
-			.toTypedArray()
 	}
 
-	fun neighbors8(p: Point): Array<Point> {
+	fun neighbors8(p: Point): List<Point> {
 		return listOf(
 			p.add(-1, 0),
 			p.add(-1, 1),
@@ -64,7 +63,6 @@ data class Grid(val input: String) {
 			p.add(-1, -1),
 		)
 			.filter { inBounds(it) }
-			.toTypedArray()
 	}
 
 }
