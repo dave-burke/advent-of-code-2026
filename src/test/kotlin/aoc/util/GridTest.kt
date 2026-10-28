@@ -122,4 +122,69 @@ class GridTest {
 		// then
 		assertEquals("a.c.d.b.", grid.neighbors8(Point(1, 1)).map(grid::get).joinToString(""))
 	}
+
+	@Test
+	fun testRay() {
+		// given
+		val grid = Grid(
+			"""
+			12345
+			67890
+			abcde
+			fghij
+			""".trimIndent()
+		)
+		val rayString = { grid: Grid, point: Point, dir: Direction ->
+			grid
+				.ray(point, dir)
+				.map { grid.get(it) }
+				.joinToString("")
+		}
+
+		// then
+		assertEquals("7890", rayString(grid, Point(1, 0), Direction.EAST))
+		assertEquals("8ch", rayString(grid, Point(0, 2), Direction.SOUTH))
+		assertEquals("4321", rayString(grid, Point(0, 4), Direction.WEST))
+		assertEquals("d94", rayString(grid, Point(3, 3), Direction.NORTH))
+	}
+
+	@Test
+	fun testRayCustomStop() {
+		// given
+		val grid = Grid(
+			"""
+			......S...
+			..........
+			......0...
+			..........
+			..........
+			...000....
+			..........
+			..0.......
+			..........
+			..........
+			""".trimIndent()
+		)
+		val searchDown = { p: Point -> !grid.inBounds(p) || grid.get(p) == '0' }
+		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peak(p, Direction.SOUTH) == '.' }
+
+		var cur = grid.find('S') ?: throw IllegalStateException("Cannot find start Point")
+		assertEquals(Point(0, 6), cur)
+
+		// when/then
+		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		assertEquals(Point(1, 6), cur)
+		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		assertEquals(Point(1, 5), cur)
+		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		assertEquals(Point(4, 5), cur)
+		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		assertEquals(Point(4, 2), cur)
+		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		assertEquals(Point(6, 2), cur)
+		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		assertEquals(Point(6, 1), cur)
+		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		assertEquals(Point(9, 1), cur)
+	}
 }
