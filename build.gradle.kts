@@ -6,50 +6,50 @@
  */
 
 plugins {
-    // Apply the org.jetbrains.kotlin.jvm Plugin to add support for Kotlin.
-    alias(libs.plugins.kotlin.jvm)
+	// Apply the org.jetbrains.kotlin.jvm Plugin to add support for Kotlin.
+	alias(libs.plugins.kotlin.jvm)
 
-    // Apply the application plugin to add support for building a CLI application in Java.
-    application
+	// Apply the application plugin to add support for building a CLI application in Java.
+	application
 }
 
 repositories {
-    // Use Maven Central for resolving dependencies.
-    mavenCentral()
+	// Use Maven Central for resolving dependencies.
+	mavenCentral()
 }
 
 dependencies {
-    // Use the Kotlin Test integration.
-    testImplementation("org.jetbrains.kotlin:kotlin-test")
+	// Use the Kotlin Test integration.
+	testImplementation("org.jetbrains.kotlin:kotlin-test")
 
-    // Use the JUnit 5 integration.
-    testImplementation(libs.junit.jupiter.engine)
+	// Use the JUnit 5 integration.
+	testImplementation(libs.junit.jupiter.engine)
 
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+	testRuntimeOnly("org.junit.platform:junit-platform-launcher")
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
 java {
-    toolchain {
-        languageVersion = JavaLanguageVersion.of(25)
-    }
+	toolchain {
+		languageVersion = JavaLanguageVersion.of(25)
+	}
 }
 
 application {
-    // Define the main class for the application.
-    mainClass = "aoc.AppKt"
+	// Define the main class for the application.
+	mainClass = "aoc.AppKt"
 }
 
 tasks.named<Test>("test") {
-    // Use JUnit Platform for unit tests.
-    useJUnitPlatform()
-    testLogging {
-        events("failed")
-        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+	// Use JUnit Platform for unit tests.
+	useJUnitPlatform()
+	testLogging {
+		events("failed")
+		exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
 		showStandardStreams = true
-        showExceptions = true
-        showCauses = true
-        showStackTraces = true
-    }
+		showExceptions = true
+		showCauses = true
+		showStackTraces = true
+	}
 }
 
