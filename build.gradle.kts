@@ -44,11 +44,12 @@ tasks.named<Test>("test") {
     // Use JUnit Platform for unit tests.
     useJUnitPlatform()
     testLogging {
-        events("failed")            // add "passed", "skipped" if you want them too
+        events("failed")
         exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+		showStandardStreams = true
         showExceptions = true
         showCauses = true
-        showStackTraces = true      // set false for just the message
+        showStackTraces = true
     }
 }
 
