@@ -75,9 +75,9 @@ class PointTest {
 
 		// then
 		assertEquals(Point(-1, 0), p.go(Direction.NORTH))
-		assertEquals(Point(0, 1), p.go(Direction.WEST))
+		assertEquals(Point(0, -1), p.go(Direction.WEST))
 		assertEquals(Point(1, 0), p.go(Direction.SOUTH))
-		assertEquals(Point(0, -1), p.go(Direction.EAST))
+		assertEquals(Point(0, 1), p.go(Direction.EAST))
 	}
 
 }

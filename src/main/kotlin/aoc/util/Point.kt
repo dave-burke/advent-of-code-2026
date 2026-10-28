@@ -26,9 +26,9 @@ data class Point(val row: Int, val col: Int) {
 	fun go(dir: Direction): Point {
 		return when (dir) {
 			Direction.NORTH -> this.add(-1, 0)
-			Direction.WEST -> this.add(0, 1)
+			Direction.WEST -> this.add(0, -1)
 			Direction.SOUTH -> this.add(1, 0)
-			Direction.EAST -> this.add(0, -1)
+			Direction.EAST -> this.add(0, 1)
 		}
 	}
 }
