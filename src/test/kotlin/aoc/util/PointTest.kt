@@ -1,7 +1,5 @@
 package aoc.util
 
-import aoc.util.*
-import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
@@ -74,10 +72,10 @@ class PointTest {
 		val p = Point(0, 0)
 
 		// then
-		assertEquals(Point(-1, 0), p.go(Direction.NORTH))
-		assertEquals(Point(0, -1), p.go(Direction.WEST))
-		assertEquals(Point(1, 0), p.go(Direction.SOUTH))
-		assertEquals(Point(0, 1), p.go(Direction.EAST))
+		assertEquals(Point(-1, 0), p.go(Direction.UP))
+		assertEquals(Point(0, -1), p.go(Direction.LEFT))
+		assertEquals(Point(1, 0), p.go(Direction.DOWN))
+		assertEquals(Point(0, 1), p.go(Direction.RIGHT))
 	}
 
 }

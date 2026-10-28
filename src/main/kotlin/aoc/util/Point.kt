@@ -25,10 +25,10 @@ data class Point(val row: Int, val col: Int) {
 
 	fun go(dir: Direction): Point {
 		return when (dir) {
-			Direction.NORTH -> this.add(-1, 0)
-			Direction.WEST -> this.add(0, -1)
-			Direction.SOUTH -> this.add(1, 0)
-			Direction.EAST -> this.add(0, 1)
+			Direction.UP -> this.add(-1, 0)
+			Direction.LEFT -> this.add(0, -1)
+			Direction.DOWN -> this.add(1, 0)
+			Direction.RIGHT -> this.add(0, 1)
 		}
 	}
 }

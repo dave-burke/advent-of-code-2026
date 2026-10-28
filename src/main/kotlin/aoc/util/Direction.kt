@@ -2,44 +2,44 @@ package aoc.util
 
 fun fromChar(c: Char): Direction? {
 	return when {
-		arrayOf('^', 'U', 'N').contains(c) -> Direction.NORTH
-		arrayOf('>', 'R', 'E').contains(c) -> Direction.EAST
-		arrayOf('V', 'D', 'S').contains(c) -> Direction.SOUTH
-		arrayOf('<', 'L', 'W').contains(c) -> Direction.WEST
+		arrayOf('^', 'U', 'N').contains(c) -> Direction.UP
+		arrayOf('>', 'R', 'E').contains(c) -> Direction.RIGHT
+		arrayOf('V', 'D', 'S').contains(c) -> Direction.DOWN
+		arrayOf('<', 'L', 'W').contains(c) -> Direction.LEFT
 		else -> null
 	}
 }
 
 enum class Direction {
-	NORTH,
-	SOUTH,
-	EAST,
-	WEST;
+	UP,
+	DOWN,
+	RIGHT,
+	LEFT;
 
-	fun turnLeft(): Direction {
+	fun turnCounterClockwise(): Direction {
 		return when (this) {
-			Direction.NORTH -> Direction.WEST
-			Direction.WEST -> Direction.SOUTH
-			Direction.SOUTH -> Direction.EAST
-			Direction.EAST -> Direction.NORTH
+			Direction.UP -> Direction.LEFT
+			Direction.LEFT -> Direction.DOWN
+			Direction.DOWN -> Direction.RIGHT
+			Direction.RIGHT -> Direction.UP
 		}
 	}
 
-	fun turnRight(): Direction {
+	fun turnClockwise(): Direction {
 		return when (this) {
-			Direction.NORTH -> Direction.EAST
-			Direction.EAST -> Direction.SOUTH
-			Direction.SOUTH -> Direction.WEST
-			Direction.WEST -> Direction.NORTH
+			Direction.UP -> Direction.RIGHT
+			Direction.RIGHT -> Direction.DOWN
+			Direction.DOWN -> Direction.LEFT
+			Direction.LEFT -> Direction.UP
 		}
 	}
 
 	fun reverse(): Direction {
 		return when (this) {
-			Direction.NORTH -> Direction.SOUTH
-			Direction.EAST -> Direction.WEST
-			Direction.SOUTH -> Direction.NORTH
-			Direction.WEST -> Direction.EAST
+			Direction.UP -> Direction.DOWN
+			Direction.RIGHT -> Direction.LEFT
+			Direction.DOWN -> Direction.UP
+			Direction.LEFT -> Direction.RIGHT
 		}
 	}
 }

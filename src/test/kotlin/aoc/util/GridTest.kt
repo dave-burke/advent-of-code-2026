@@ -1,7 +1,5 @@
 package aoc.util
 
-import aoc.util.*
-import kotlin.test.Ignore
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -87,10 +85,10 @@ class GridTest {
 		val point = Point(1, 1)
 
 		// then
-		assertEquals('a', grid.peak(point, Direction.NORTH))
-		assertEquals('b', grid.peak(point, Direction.WEST))
-		assertEquals('c', grid.peak(point, Direction.EAST))
-		assertEquals('d', grid.peak(point, Direction.SOUTH))
+		assertEquals('a', grid.peak(point, Direction.UP))
+		assertEquals('b', grid.peak(point, Direction.LEFT))
+		assertEquals('c', grid.peak(point, Direction.RIGHT))
+		assertEquals('d', grid.peak(point, Direction.DOWN))
 	}
 
 	@Test
@@ -142,10 +140,10 @@ class GridTest {
 		}
 
 		// then
-		assertEquals("7890", rayString(grid, Point(1, 0), Direction.EAST))
-		assertEquals("8ch", rayString(grid, Point(0, 2), Direction.SOUTH))
-		assertEquals("4321", rayString(grid, Point(0, 4), Direction.WEST))
-		assertEquals("d94", rayString(grid, Point(3, 3), Direction.NORTH))
+		assertEquals("7890", rayString(grid, Point(1, 0), Direction.RIGHT))
+		assertEquals("8ch", rayString(grid, Point(0, 2), Direction.DOWN))
+		assertEquals("4321", rayString(grid, Point(0, 4), Direction.LEFT))
+		assertEquals("d94", rayString(grid, Point(3, 3), Direction.UP))
 	}
 
 	@Test
@@ -166,25 +164,25 @@ class GridTest {
 			""".trimIndent()
 		)
 		val searchDown = { p: Point -> !grid.inBounds(p) || grid.get(p) == '0' }
-		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peak(p, Direction.SOUTH) == '.' }
+		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peak(p, Direction.DOWN) == '.' }
 
 		var cur = grid.find('S') ?: throw IllegalStateException("Cannot find start Point")
 		assertEquals(Point(0, 6), cur)
 
 		// when/then
-		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
 		assertEquals(Point(1, 6), cur)
-		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
 		assertEquals(Point(1, 5), cur)
-		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
 		assertEquals(Point(4, 5), cur)
-		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
 		assertEquals(Point(4, 2), cur)
-		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
 		assertEquals(Point(6, 2), cur)
-		cur = grid.ray(cur, Direction.WEST, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
 		assertEquals(Point(6, 1), cur)
-		cur = grid.ray(cur, Direction.SOUTH, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
 		assertEquals(Point(9, 1), cur)
 	}
 }
