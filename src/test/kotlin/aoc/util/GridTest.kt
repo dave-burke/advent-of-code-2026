@@ -81,6 +81,19 @@ class GridTest {
 	}
 
 	@Test
+	fun testPeak() {
+		// when
+		val grid = Grid(DEFAULT_INPUT)
+		val point = Point(1, 1)
+
+		// then
+		assertEquals('a', grid.peak(point, Direction.NORTH))
+		assertEquals('b', grid.peak(point, Direction.WEST))
+		assertEquals('c', grid.peak(point, Direction.EAST))
+		assertEquals('d', grid.peak(point, Direction.SOUTH))
+	}
+
+	@Test
 	fun testFind() {
 		// when
 		val grid = Grid(DEFAULT_INPUT)

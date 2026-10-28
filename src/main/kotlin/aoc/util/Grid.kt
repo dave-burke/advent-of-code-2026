@@ -22,6 +22,10 @@ data class Grid(val input: String) {
 		rows[p.row][p.col] = value
 	}
 
+	fun peak(p: Point, dir: Direction): Char? {
+		return get(p.go(dir))
+	}
+
 	fun row(i: Int): CharArray {
 		return rows[i]
 	}
