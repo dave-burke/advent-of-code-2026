@@ -6,7 +6,7 @@ import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
-const val DEFAULT_INPUT = """
+private const val DEFAULT_INPUT = """
 	.a.
 	b.c
 	.d.
