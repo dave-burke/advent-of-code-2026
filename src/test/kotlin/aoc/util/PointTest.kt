@@ -6,48 +6,48 @@ import kotlin.test.assertEquals
 class PointTest {
 
 	@Test
-	fun testAdd() {
+	fun testPlus() {
 		// given
 		val p = Point(0, 0)
 
 		// when
-		val result = p.add(1, 2)
+		val result = p + Point(1, 2)
 
 		// then
 		assertEquals(Point(1, 2), result)
 	}
 
 	@Test
-	fun testSubtract() {
+	fun testMinus() {
 		// given
 		val p = Point(1, 2)
 
 		// when
-		val result = p.subtract(1, 2)
+		val result = p - Point(1, 2)
 
 		// then
 		assertEquals(Point(0, 0), result)
 	}
 
 	@Test
-	fun testScale() {
+	fun testTimes() {
 		// given
 		val p = Point(1, 2)
 
 		// when
-		val result = p.scale(2)
+		val result = p * 2
 
 		// then
 		assertEquals(Point(2, 4), result)
 	}
 
 	@Test
-	fun testNegate() {
+	fun testUnaryMinus() {
 		// given
 		val p = Point(1, 2)
 
 		// when
-		val result = p.negate()
+		val result = -p
 
 		// then
 		assertEquals(Point(-1, -2), result)

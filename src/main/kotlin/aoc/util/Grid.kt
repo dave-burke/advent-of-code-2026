@@ -47,24 +47,24 @@ data class Grid(val input: String) {
 
 	fun neighbors4(p: Point): List<Point> {
 		return listOf(
-			p.add(-1, 0),
-			p.add(0, 1),
-			p.add(1, 0),
-			p.add(0, -1),
+			p + Point(-1, 0),
+			p + Point(0, 1),
+			p + Point(1, 0),
+			p + Point(0, -1),
 		)
 			.filter { inBounds(it) }
 	}
 
 	fun neighbors8(p: Point): List<Point> {
 		return listOf(
-			p.add(-1, 0),
-			p.add(-1, 1),
-			p.add(0, 1),
-			p.add(1, 1),
-			p.add(1, 0),
-			p.add(1, -1),
-			p.add(0, -1),
-			p.add(-1, -1),
+			p + Point(-1, 0),
+			p + Point(-1, 1),
+			p + Point(0, 1),
+			p + Point(1, 1),
+			p + Point(1, 0),
+			p + Point(1, -1),
+			p + Point(0, -1),
+			p + Point(-1, -1),
 		)
 			.filter { inBounds(it) }
 	}

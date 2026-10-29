@@ -3,19 +3,19 @@ package aoc.util
 import kotlin.math.abs
 
 data class Point(val row: Int, val col: Int) {
-	fun add(rows: Int, cols: Int): Point {
-		return Point(row + rows, col + cols)
+	operator fun plus(p: Point): Point {
+		return Point(row + p.row, col + p.col)
 	}
 
-	fun subtract(rows: Int, cols: Int): Point {
-		return Point(row - rows, col - cols)
+	operator fun minus(p: Point): Point {
+		return Point(row - p.row, col - p.col)
 	}
 
-	fun scale(magnitude: Int): Point {
+	operator fun times(magnitude: Int): Point {
 		return Point(row * magnitude, col * magnitude)
 	}
 
-	fun negate(): Point {
+	operator fun unaryMinus(): Point {
 		return Point(row * -1, col * -1)
 	}
 
@@ -25,10 +25,10 @@ data class Point(val row: Int, val col: Int) {
 
 	fun go(dir: Direction): Point {
 		return when (dir) {
-			Direction.UP -> this.add(-1, 0)
-			Direction.LEFT -> this.add(0, -1)
-			Direction.DOWN -> this.add(1, 0)
-			Direction.RIGHT -> this.add(0, 1)
+			Direction.UP -> this + Point(-1, 0)
+			Direction.LEFT -> this + Point(0, -1)
+			Direction.DOWN -> this + Point(1, 0)
+			Direction.RIGHT -> this + Point(0, 1)
 		}
 	}
 }
