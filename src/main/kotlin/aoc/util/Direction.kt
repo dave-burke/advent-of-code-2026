@@ -1,20 +1,22 @@
 package aoc.util
 
-fun fromChar(c: Char): Direction? {
-	return when {
-		arrayOf('^', 'U', 'N').contains(c) -> Direction.UP
-		arrayOf('>', 'R', 'E').contains(c) -> Direction.RIGHT
-		arrayOf('V', 'D', 'S').contains(c) -> Direction.DOWN
-		arrayOf('<', 'L', 'W').contains(c) -> Direction.LEFT
-		else -> null
-	}
-}
 enum class Direction(val rowDelta: Int, val colDelta: Int) {
 	UP(-1, 0),
 	RIGHT(0, 1),
 	DOWN(1, 0),
 	LEFT(0, -1);
 
+	companion object {
+		fun fromChar(c: Char): Direction? {
+			return when {
+				c in "^UN" -> UP
+				c in ">RE" -> RIGHT
+				c in "VDS" -> DOWN
+				c in "<LW" -> LEFT
+				else -> null
+			}
+		}
+	}
 
 	fun turnCounterClockwise(): Direction {
 		return when (this) {
