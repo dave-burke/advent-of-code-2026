@@ -7,41 +7,33 @@ enum class Direction(val rowDelta: Int, val colDelta: Int) {
 	LEFT(0, -1);
 
 	companion object {
-		fun fromChar(c: Char): Direction? {
-			return when {
-				c in "^UN" -> UP
-				c in ">RE" -> RIGHT
-				c in "VDS" -> DOWN
-				c in "<LW" -> LEFT
-				else -> null
-			}
+		fun fromChar(c: Char): Direction? = when {
+			c in "^UN" -> UP
+			c in ">RE" -> RIGHT
+			c in "VDS" -> DOWN
+			c in "<LW" -> LEFT
+			else -> null
 		}
 	}
 
-	fun turnCounterClockwise(): Direction {
-		return when (this) {
-			UP -> LEFT
-			LEFT -> DOWN
-			DOWN -> RIGHT
-			RIGHT -> UP
-		}
+	fun turnCounterClockwise(): Direction = when (this) {
+		UP -> LEFT
+		LEFT -> DOWN
+		DOWN -> RIGHT
+		RIGHT -> UP
 	}
 
-	fun turnClockwise(): Direction {
-		return when (this) {
-			UP -> RIGHT
-			RIGHT -> DOWN
-			DOWN -> LEFT
-			LEFT -> UP
-		}
+	fun turnClockwise(): Direction = when (this) {
+		UP -> RIGHT
+		RIGHT -> DOWN
+		DOWN -> LEFT
+		LEFT -> UP
 	}
 
-	fun reverse(): Direction {
-		return when (this) {
-			UP -> DOWN
-			RIGHT -> LEFT
-			DOWN -> UP
-			LEFT -> RIGHT
-		}
+	fun reverse(): Direction = when (this) {
+		UP -> DOWN
+		RIGHT -> LEFT
+		DOWN -> UP
+		LEFT -> RIGHT
 	}
 }

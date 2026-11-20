@@ -5,10 +5,9 @@ import java.util.function.Predicate
 data class Grid(val input: String) {
 	val rows: Array<CharArray> = input.splitLines().map { it.toCharArray() }.toTypedArray()
 
-	fun inBounds(p: Point): Boolean {
-		return 0 <= p.row && p.row < rows.size
-			&& 0 <= p.col && p.col < rows[p.row].size
-	}
+	fun inBounds(p: Point): Boolean =
+			0 <= p.row && p.row < rows.size &&
+			0 <= p.col && p.col < rows[p.row].size
 
 	operator fun get(p: Point): Char? {
 		if (inBounds(p)) {
@@ -22,17 +21,11 @@ data class Grid(val input: String) {
 		rows[p.row][p.col] = value
 	}
 
-	fun peak(p: Point, dir: Direction): Char? {
-		return this[p.go(dir)]
-	}
+	fun peak(p: Point, dir: Direction): Char? = this[p.go(dir)]
 
-	fun row(i: Int): CharArray {
-		return rows[i]
-	}
+	fun row(i: Int): CharArray = rows[i]
 
-	fun col(i: Int): CharArray {
-		return rows.map { col -> col[i] }.toCharArray()
-	}
+	fun col(i: Int): CharArray = rows.map { col -> col[i] }.toCharArray()
 
 	fun find(value: Char, predicate: (Char) -> Boolean = { it == value }): Point? {
 		for ([rowIndex, row] in rows.withIndex()) {
@@ -45,18 +38,15 @@ data class Grid(val input: String) {
 		return null
 	}
 
-	fun neighbors4(p: Point): List<Point> {
-		return listOf(
+	fun neighbors4(p: Point): List<Point> = listOf(
 			p + Point(-1, 0),
 			p + Point(0, 1),
 			p + Point(1, 0),
 			p + Point(0, -1),
 		)
 			.filter { inBounds(it) }
-	}
 
-	fun neighbors8(p: Point): List<Point> {
-		return listOf(
+	fun neighbors8(p: Point): List<Point> = listOf(
 			p + Point(-1, 0),
 			p + Point(-1, 1),
 			p + Point(0, 1),
@@ -67,7 +57,6 @@ data class Grid(val input: String) {
 			p + Point(-1, -1),
 		)
 			.filter { inBounds(it) }
-	}
 
 	fun ray(
 		p: Point,
