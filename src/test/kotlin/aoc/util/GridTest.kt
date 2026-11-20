@@ -79,16 +79,16 @@ class GridTest {
 	}
 
 	@Test
-	fun testPeak() {
+	fun testPeek() {
 		// when
 		val grid = Grid(DEFAULT_INPUT)
 		val point = Point(1, 1)
 
 		// then
-		assertEquals('a', grid.peak(point, Direction.UP))
-		assertEquals('b', grid.peak(point, Direction.LEFT))
-		assertEquals('c', grid.peak(point, Direction.RIGHT))
-		assertEquals('d', grid.peak(point, Direction.DOWN))
+		assertEquals('a', grid.peek(point, Direction.UP))
+		assertEquals('b', grid.peek(point, Direction.LEFT))
+		assertEquals('c', grid.peek(point, Direction.RIGHT))
+		assertEquals('d', grid.peek(point, Direction.DOWN))
 	}
 
 	@Test
@@ -164,7 +164,7 @@ class GridTest {
 			""".trimIndent()
 		)
 		val searchDown = { p: Point -> !grid.inBounds(p) || grid[p] == '0' }
-		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peak(p, Direction.DOWN) == '.' }
+		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peek(p, Direction.DOWN) == '.' }
 
 		var cur = grid.find('S') ?: throw IllegalStateException("Cannot find start Point")
 		assertEquals(Point(0, 6), cur)

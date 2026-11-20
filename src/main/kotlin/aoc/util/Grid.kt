@@ -1,36 +1,31 @@
 package aoc.util
 
-import java.util.function.Predicate
-
-data class Grid(val input: String) {
-	val rows: Array<CharArray> = input.splitLines().map { it.toCharArray() }.toTypedArray()
+class Grid(input: String) {
+	val rows: Array<CharArray> = input.splitLines().map(String::toCharArray).toTypedArray()
 
 	fun inBounds(p: Point): Boolean =
-			0 <= p.row && p.row < rows.size &&
-			0 <= p.col && p.col < rows[p.row].size
+		p.row in rows.indices &&
+			p.col in rows[p.row].indices
 
-	operator fun get(p: Point): Char? {
-		if (inBounds(p)) {
-			return rows[p.row][p.col]
-		}
-		return null
-	}
+	operator fun get(p: Point): Char? = if (inBounds(p)) rows[p.row][p.col] else null
 
 	operator fun set(p: Point, value: Char) {
-		require(inBounds(p))
+		require(inBounds(p)) { "Out of bounds: $p" }
 		rows[p.row][p.col] = value
 	}
 
-	fun peak(p: Point, dir: Direction): Char? = this[p.go(dir)]
+	fun peek(p: Point, dir: Direction): Char? = this[p.go(dir)]
 
 	fun row(i: Int): CharArray = rows[i]
 
-	fun col(i: Int): CharArray = rows.map { col -> col[i] }.toCharArray()
+	fun col(i: Int): CharArray = CharArray(rows.size) { row -> rows[row][i] }
 
-	fun find(value: Char, predicate: (Char) -> Boolean = { it == value }): Point? {
+	fun find(value: Char): Point? = find { it == value }
+
+	fun find(predicate: (Char) -> Boolean): Point? {
 		for ([rowIndex, row] in rows.withIndex()) {
 			for ([colIndex, colValue] in row.withIndex()) {
-				if (predicate.invoke(colValue)) {
+				if (predicate(colValue)) {
 					return Point(rowIndex, colIndex)
 				}
 			}
@@ -39,24 +34,24 @@ data class Grid(val input: String) {
 	}
 
 	fun neighbors4(p: Point): List<Point> = listOf(
-			p + Point(-1, 0),
-			p + Point(0, 1),
-			p + Point(1, 0),
-			p + Point(0, -1),
-		)
-			.filter { inBounds(it) }
+		p + Point(-1, 0),
+		p + Point(0, 1),
+		p + Point(1, 0),
+		p + Point(0, -1),
+	)
+		.filter(::inBounds)
 
 	fun neighbors8(p: Point): List<Point> = listOf(
-			p + Point(-1, 0),
-			p + Point(-1, 1),
-			p + Point(0, 1),
-			p + Point(1, 1),
-			p + Point(1, 0),
-			p + Point(1, -1),
-			p + Point(0, -1),
-			p + Point(-1, -1),
-		)
-			.filter { inBounds(it) }
+		p + Point(-1, 0),
+		p + Point(-1, 1),
+		p + Point(0, 1),
+		p + Point(1, 1),
+		p + Point(1, 0),
+		p + Point(1, -1),
+		p + Point(0, -1),
+		p + Point(-1, -1),
+	)
+		.filter(::inBounds)
 
 	fun ray(
 		p: Point,
