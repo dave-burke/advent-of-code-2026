@@ -18,28 +18,28 @@ enum class Direction {
 
 	fun turnCounterClockwise(): Direction {
 		return when (this) {
-			Direction.UP -> Direction.LEFT
-			Direction.LEFT -> Direction.DOWN
-			Direction.DOWN -> Direction.RIGHT
-			Direction.RIGHT -> Direction.UP
+			UP -> LEFT
+			LEFT -> DOWN
+			DOWN -> RIGHT
+			RIGHT -> UP
 		}
 	}
 
 	fun turnClockwise(): Direction {
 		return when (this) {
-			Direction.UP -> Direction.RIGHT
-			Direction.RIGHT -> Direction.DOWN
-			Direction.DOWN -> Direction.LEFT
-			Direction.LEFT -> Direction.UP
+			UP -> RIGHT
+			RIGHT -> DOWN
+			DOWN -> LEFT
+			LEFT -> UP
 		}
 	}
 
 	fun reverse(): Direction {
 		return when (this) {
-			Direction.UP -> Direction.DOWN
-			Direction.RIGHT -> Direction.LEFT
-			Direction.DOWN -> Direction.UP
-			Direction.LEFT -> Direction.RIGHT
+			UP -> DOWN
+			RIGHT -> LEFT
+			DOWN -> UP
+			LEFT -> RIGHT
 		}
 	}
 }
