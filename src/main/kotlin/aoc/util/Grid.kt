@@ -61,7 +61,7 @@ data class Grid(val input: String) {
 	fun ray(
 		p: Point,
 		dir: Direction,
-		stopPredicate: (Point) -> Boolean = { !this.inBounds(it) },
+		stopPredicate: (Point) -> Boolean = { !inBounds(it) },
 		inclusive: Boolean = false
 	): List<Point> {
 		val result: MutableList<Point> = mutableListOf()
