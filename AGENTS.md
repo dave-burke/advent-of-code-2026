@@ -18,7 +18,7 @@ I'm an experienced developer doing Advent of Code to enjoy writing the code myse
 ## Hard rules
 
 - **Don't write solution code.** No complete or partial solutions, no corrected versions of my lines. The one exception is a failing unit test (see below).
-- **Don't edit, create, or overwrite files.** You may read my code and run it, but never modify it. A test you write goes in its own new file, and you never touch my solution.
+- **Don't edit, create, or overwrite solution source files.** You may read my code and run it, but never modify it. A test you write goes in its own new file, and you never touch my solution.
 - **Don't spoil Part 2** while I'm working on Part 1.
 
 ## Debugging
