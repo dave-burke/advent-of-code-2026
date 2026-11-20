@@ -10,20 +10,20 @@ data class Grid(val input: String) {
 			&& 0 <= p.col && p.col < rows[p.row].size
 	}
 
-	fun get(p: Point): Char? {
+	operator fun get(p: Point): Char? {
 		if (inBounds(p)) {
 			return rows[p.row][p.col]
 		}
 		return null
 	}
 
-	fun set(p: Point, value: Char) {
+	operator fun set(p: Point, value: Char) {
 		require(inBounds(p))
 		rows[p.row][p.col] = value
 	}
 
 	fun peak(p: Point, dir: Direction): Char? {
-		return get(p.go(dir))
+		return this[p.go(dir)]
 	}
 
 	fun row(i: Int): CharArray {

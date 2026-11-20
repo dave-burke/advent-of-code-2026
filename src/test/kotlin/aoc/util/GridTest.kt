@@ -42,11 +42,11 @@ class GridTest {
 		val grid = Grid(DEFAULT_INPUT)
 
 		// then
-		assertEquals('a', grid.get(Point(0, 1)))
-		assertEquals('b', grid.get(Point(1, 0)))
-		assertEquals('c', grid.get(Point(1, 2)))
-		assertEquals('d', grid.get(Point(2, 1)))
-		assertNull(grid.get(Point(10, 10)))
+		assertEquals('a', grid[Point(0, 1)])
+		assertEquals('b', grid[Point(1, 0)])
+		assertEquals('c', grid[Point(1, 2)])
+		assertEquals('d', grid[Point(2, 1)])
+		assertNull(grid[Point(10, 10)])
 	}
 
 	@Test
@@ -55,9 +55,9 @@ class GridTest {
 		val grid = Grid(DEFAULT_INPUT)
 
 		// then
-		assertEquals('.', grid.get(Point(1, 1)))
-		grid.set(Point(1, 1), '-')
-		assertEquals('-', grid.get(Point(1, 1)))
+		assertEquals('.', grid[Point(1, 1)])
+		grid[Point(1, 1)] = '-'
+		assertEquals('-', grid[Point(1, 1)])
 	}
 
 	@Test
@@ -135,7 +135,7 @@ class GridTest {
 		val rayString = { grid: Grid, point: Point, dir: Direction ->
 			grid
 				.ray(point, dir)
-				.map { grid.get(it) }
+				.map { grid[it] }
 				.joinToString("")
 		}
 
@@ -163,7 +163,7 @@ class GridTest {
 			..........
 			""".trimIndent()
 		)
-		val searchDown = { p: Point -> !grid.inBounds(p) || grid.get(p) == '0' }
+		val searchDown = { p: Point -> !grid.inBounds(p) || grid[p] == '0' }
 		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peak(p, Direction.DOWN) == '.' }
 
 		var cur = grid.find('S') ?: throw IllegalStateException("Cannot find start Point")
