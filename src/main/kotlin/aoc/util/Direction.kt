@@ -9,12 +9,12 @@ fun fromChar(c: Char): Direction? {
 		else -> null
 	}
 }
+enum class Direction(val rowDelta: Int, val colDelta: Int) {
+	UP(-1, 0),
+	RIGHT(0, 1),
+	DOWN(1, 0),
+	LEFT(0, -1);
 
-enum class Direction {
-	UP,
-	DOWN,
-	RIGHT,
-	LEFT;
 
 	fun turnCounterClockwise(): Direction {
 		return when (this) {
