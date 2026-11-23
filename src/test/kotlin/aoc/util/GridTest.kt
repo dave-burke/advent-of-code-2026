@@ -12,113 +12,78 @@ private const val DEFAULT_INPUT = """
 	.d.
 	""".trimIndent()
 
+private val DEFAULT_GRID = Grid(DEFAULT_INPUT)
+
 class GridTest {
 
 	@Test
 	fun testConstructor() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals(3, grid.rows.size)
-		assertEquals(3, grid.rows[0].size)
+		assertEquals(3, DEFAULT_GRID.rows.size)
+		assertEquals(3, DEFAULT_GRID.rows[0].size)
 	}
 
 	@Test
 	fun testInbounds() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertTrue(grid.inBounds(Point(0, 0)))
-		assertTrue(grid.inBounds(Point(2, 2)))
-		assertFalse(grid.inBounds(Point(0, 3)))
-		assertFalse(grid.inBounds(Point(3, 0)))
+		assertTrue(DEFAULT_GRID.inBounds(Point(0, 0)))
+		assertTrue(DEFAULT_GRID.inBounds(Point(2, 2)))
+		assertFalse(DEFAULT_GRID.inBounds(Point(0, 3)))
+		assertFalse(DEFAULT_GRID.inBounds(Point(3, 0)))
 	}
 
 	@Test
 	fun testGet() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals('a', grid[Point(0, 1)])
-		assertEquals('b', grid[Point(1, 0)])
-		assertEquals('c', grid[Point(1, 2)])
-		assertEquals('d', grid[Point(2, 1)])
-		assertNull(grid[Point(10, 10)])
+		assertEquals('a', DEFAULT_GRID[Point(0, 1)])
+		assertEquals('b', DEFAULT_GRID[Point(1, 0)])
+		assertEquals('c', DEFAULT_GRID[Point(1, 2)])
+		assertEquals('d', DEFAULT_GRID[Point(2, 1)])
+		assertNull(DEFAULT_GRID[Point(10, 10)])
 	}
 
 	@Test
 	fun testSet() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals('.', grid[Point(1, 1)])
-		grid[Point(1, 1)] = '-'
-		assertEquals('-', grid[Point(1, 1)])
+		assertEquals('.', DEFAULT_GRID[Point(1, 1)])
+		DEFAULT_GRID[Point(1, 1)] = '-'
+		assertEquals('-', DEFAULT_GRID[Point(1, 1)])
 	}
 
 	@Test
 	fun testRow() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals("b.c", grid.row(1).concatToString())
+		assertEquals("b.c", DEFAULT_GRID.row(1).concatToString())
 	}
 
 	@Test
 	fun testCol() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals("a.d", grid.col(1).concatToString())
+		assertEquals("a.d", DEFAULT_GRID.col(1).concatToString())
 	}
 
 	@Test
 	fun testPeek() {
 		// when
-		val grid = Grid(DEFAULT_INPUT)
 		val point = Point(1, 1)
 
 		// then
-		assertEquals('a', grid.peek(point, Direction.UP))
-		assertEquals('b', grid.peek(point, Direction.LEFT))
-		assertEquals('c', grid.peek(point, Direction.RIGHT))
-		assertEquals('d', grid.peek(point, Direction.DOWN))
+		assertEquals('a', DEFAULT_GRID.peek(point, Direction.UP))
+		assertEquals('b', DEFAULT_GRID.peek(point, Direction.LEFT))
+		assertEquals('c', DEFAULT_GRID.peek(point, Direction.RIGHT))
+		assertEquals('d', DEFAULT_GRID.peek(point, Direction.DOWN))
 	}
 
 	@Test
 	fun testFind() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals(Point(0, 1), grid.find('a'))
-		assertEquals(Point(1, 0), grid.find('b'))
-		assertEquals(Point(1, 2), grid.find('c'))
-		assertEquals(Point(2, 1), grid.find('d'))
+		assertEquals(Point(0, 1), DEFAULT_GRID.find('a'))
+		assertEquals(Point(1, 0), DEFAULT_GRID.find('b'))
+		assertEquals(Point(1, 2), DEFAULT_GRID.find('c'))
+		assertEquals(Point(2, 1), DEFAULT_GRID.find('d'))
 	}
 
 	@Test
 	fun testNeighbors4() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals("acdb", grid.neighbors4(Point(1, 1)).map(grid::get).joinToString(""))
+		assertEquals("acdb", DEFAULT_GRID.neighbors4(Point(1, 1)).map(DEFAULT_GRID::get).joinToString(""))
 	}
 
 	@Test
 	fun testNeighbors8() {
-		// when
-		val grid = Grid(DEFAULT_INPUT)
-
-		// then
-		assertEquals("a.c.d.b.", grid.neighbors8(Point(1, 1)).map(grid::get).joinToString(""))
+		assertEquals("a.c.d.b.", DEFAULT_GRID.neighbors8(Point(1, 1)).map(DEFAULT_GRID::get).joinToString(""))
 	}
 
 	@Test
