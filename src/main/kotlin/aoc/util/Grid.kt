@@ -34,22 +34,22 @@ class Grid(input: String) {
 	}
 
 	fun neighbors4(p: Point): List<Point> = listOf(
-		p + Point(-1, 0),
-		p + Point(0, 1),
-		p + Point(1, 0),
-		p + Point(0, -1),
+		p.go(Direction.UP),
+		p.go(Direction.RIGHT),
+		p.go(Direction.DOWN),
+		p.go(Direction.LEFT),
 	)
 		.filter(::inBounds)
 
 	fun neighbors8(p: Point): List<Point> = listOf(
-		p + Point(-1, 0),
-		p + Point(-1, 1),
-		p + Point(0, 1),
-		p + Point(1, 1),
-		p + Point(1, 0),
-		p + Point(1, -1),
-		p + Point(0, -1),
-		p + Point(-1, -1),
+		p.go(Direction.UP),
+		p.go(Direction.UP).go(Direction.RIGHT),
+		p.go(Direction.RIGHT),
+		p.go(Direction.RIGHT).go(Direction.DOWN),
+		p.go(Direction.DOWN),
+		p.go(Direction.DOWN).go(Direction.LEFT),
+		p.go(Direction.LEFT),
+		p.go(Direction.LEFT).go(Direction.UP),
 	)
 		.filter(::inBounds)
 
