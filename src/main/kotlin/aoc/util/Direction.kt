@@ -7,11 +7,11 @@ enum class Direction(val rowDelta: Int, val colDelta: Int) {
     LEFT(0, -1);
 
     companion object {
-        fun fromChar(c: Char): Direction? = when {
-            c in "^UN" -> UP
-            c in ">RE" -> RIGHT
-            c in "VDS" -> DOWN
-            c in "<LW" -> LEFT
+        fun fromChar(c: Char): Direction? = when (c) {
+            in "^UN" -> UP
+            in ">RE" -> RIGHT
+            in "VDS" -> DOWN
+            in "<LW" -> LEFT
             else -> null
         }
     }
