@@ -89,7 +89,7 @@ class GridTest {
 	@Test
 	fun testRay() {
 		// given
-		val grid = Grid(
+		val input = Grid(
 			"""
 			12345
 			67890
@@ -105,10 +105,10 @@ class GridTest {
 		}
 
 		// then
-		assertEquals("7890", rayString(grid, Point(1, 0), Direction.RIGHT))
-		assertEquals("8ch", rayString(grid, Point(0, 2), Direction.DOWN))
-		assertEquals("4321", rayString(grid, Point(0, 4), Direction.LEFT))
-		assertEquals("d94", rayString(grid, Point(3, 3), Direction.UP))
+		assertEquals("7890", rayString(input, Point(1, 0), Direction.RIGHT))
+		assertEquals("8ch", rayString(input, Point(0, 2), Direction.DOWN))
+		assertEquals("4321", rayString(input, Point(0, 4), Direction.LEFT))
+		assertEquals("d94", rayString(input, Point(3, 3), Direction.UP))
 	}
 
 	@Test
