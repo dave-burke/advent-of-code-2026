@@ -130,7 +130,7 @@ class GridTest {
 	}
 
 	@Test
-	fun testRayCustomStop() {
+	fun `ray works with inclusive and exclusive custom stop predicates`() {
 		// given
 		val grid = Grid(
 			"""
