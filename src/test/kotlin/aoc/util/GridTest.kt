@@ -66,7 +66,7 @@ class GridTest {
 		val grid = Grid(DEFAULT_INPUT)
 
 		// then
-		assertEquals("b.c", grid.row(1).joinToString(""))
+		assertEquals("b.c", grid.row(1).concatToString())
 	}
 
 	@Test
@@ -75,7 +75,7 @@ class GridTest {
 		val grid = Grid(DEFAULT_INPUT)
 
 		// then
-		assertEquals("a.d", grid.col(1).joinToString(""))
+		assertEquals("a.d", grid.col(1).concatToString())
 	}
 
 	@Test

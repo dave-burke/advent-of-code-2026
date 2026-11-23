@@ -1,7 +1,7 @@
 package aoc.util
 
 class Grid(input: String) {
-	val rows: Array<CharArray> = input.splitLines().map(String::toCharArray).toTypedArray()
+	val rows: Array<CharArray> = input.lines().map(String::toCharArray).toTypedArray()
 
 	fun inBounds(p: Point): Boolean =
 		p.row in rows.indices &&
@@ -18,7 +18,7 @@ class Grid(input: String) {
 
 	fun row(i: Int): CharArray = rows[i]
 
-	fun col(i: Int): CharArray = CharArray(rows.size) { row -> rows[row][i] }
+	fun col(i: Int): CharArray = CharArray(rows.size) { r -> rows[r][i] }
 
 	fun find(value: Char): Point? = find { it == value }
 
