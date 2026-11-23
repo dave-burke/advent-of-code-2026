@@ -149,7 +149,7 @@ class GridTest {
 		val searchDown = { p: Point -> !grid.inBounds(p) || grid[p] == '0' }
 		val searchLeft = { p: Point -> !grid.inBounds(p) || grid.peek(p, Direction.DOWN) == '.' }
 
-		var cur = grid.find('S') ?: throw IllegalStateException("Cannot find start Point")
+		var cur = grid.find('S') ?: error("Cannot find start Point")
 		assertEquals(Point(0, 6), cur)
 
 		// when/then

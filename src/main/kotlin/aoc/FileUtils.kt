@@ -42,7 +42,7 @@ private fun readInputFile(day: Int): String? {
 }
 
 private fun downloadInputAndSave(day: Int): String {
-	if (!MAIN_PATH.exists()) throw IllegalStateException("No directory at $MAIN_PATH")
+	check(MAIN_PATH.exists()) { "No directory at $MAIN_PATH" }
 
 	val uri = URI.create("$BASE_URI/$YEAR/day/$day/input")
 	val client = HttpClient.newBuilder().build()
@@ -65,13 +65,13 @@ private fun buildRequest(uri: URI): HttpRequest {
 		.build()
 }
 
+private val COOKIE_REGEX = Regex("session=[a-f0-9]*")
 private fun readCookieFile(): String {
 	val cookie = ClassLoader.getSystemResourceAsStream(COOKIE_FILE_NAME)
 		?.bufferedReader()
-		?.readLine() ?: throw IllegalStateException("No cookie.txt file found on classpath (src/main/resources)")
+		?.readLine() ?: error("No cookie.txt file found on classpath (src/main/resources)")
 
-	if (cookie.matches(Regex("session=[a-f0-9]*"))) {
-		return cookie
-	} else throw IllegalStateException("Malformed cookie.txt should be 'session=[token]'")
+	check(cookie.matches(COOKIE_REGEX)) { "Malformed cookie.txt should be 'session=[token]'" }
+	return cookie
 }
 
