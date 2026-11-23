@@ -147,6 +147,24 @@ class GridTest {
 	}
 
 	@Test
+	fun `exclusive ray is empty when the first step is already a stop point`() {
+		// given
+		val grid = Grid(
+			"""
+			abc
+			def
+			""".trimIndent()
+		)
+		val onTopEdge = Point(0, 1)
+
+		// when
+		val result = grid.ray(onTopEdge, Direction.UP)
+
+		// then
+		assertEquals(emptyList(), result)
+	}
+
+	@Test
 	fun testRayCustomStop() {
 		// given
 		val grid = Grid(
@@ -170,19 +188,19 @@ class GridTest {
 		assertEquals(Point(0, 6), cur)
 
 		// when/then
-		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, includeLast = false, searchDown).last()
 		assertEquals(Point(1, 6), cur)
-		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, includeLast = true, searchLeft).last()
 		assertEquals(Point(1, 5), cur)
-		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, includeLast = false, searchDown).last()
 		assertEquals(Point(4, 5), cur)
-		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, includeLast = true, searchLeft).last()
 		assertEquals(Point(4, 2), cur)
-		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, includeLast = false, searchDown).last()
 		assertEquals(Point(6, 2), cur)
-		cur = grid.ray(cur, Direction.LEFT, searchLeft, true).last()
+		cur = grid.ray(cur, Direction.LEFT, includeLast = true, searchLeft).last()
 		assertEquals(Point(6, 1), cur)
-		cur = grid.ray(cur, Direction.DOWN, searchDown).last()
+		cur = grid.ray(cur, Direction.DOWN, includeLast = false, searchDown).last()
 		assertEquals(Point(9, 1), cur)
 	}
 }
