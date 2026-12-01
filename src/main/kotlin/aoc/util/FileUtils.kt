@@ -38,6 +38,7 @@ private fun readInputFile(day: Int): String? {
     return ClassLoader.getSystemResourceAsStream(fileName)
         ?.bufferedReader()
         ?.readAllAsString()
+        ?.trimEnd()
 }
 
 private fun downloadInputAndSave(day: Int): String {
