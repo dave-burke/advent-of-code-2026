@@ -6,26 +6,26 @@ object Day01 : Day {
 
     override fun part1(input: String): String {
         return input.lines()
+            .map { it.toInt() }
             .groupingBy { it }
             .eachCount()
             .asSequence()
-            .sortedBy { -it.value }
+            .sortedByDescending { it.value }
             .take(3)
             .map { it.key }
-            .map { it.toInt() }
             .reduce { a, b -> a * b }
             .toString()
     }
 
     override fun part2(input: String): String {
         return input.lines()
+            .map { it.toInt() }
             .groupingBy { it }
             .eachCount()
             .asSequence()
             .sortedBy { it.value }
             .take(3)
             .map { it.key }
-            .map { it.toInt() }
             .reduce { a, b -> a * b }
             .toString()
     }

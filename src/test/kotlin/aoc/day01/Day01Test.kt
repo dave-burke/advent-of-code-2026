@@ -10,33 +10,34 @@ class Day01Test {
     private val day = Day01
     private val util: AocTestUtil = AocTestUtil(day)
 
+    private val sampleInput =
+        """
+        57
+        57
+        55
+        57
+        76
+        78
+        57
+        45
+        43
+        78
+        43
+        76
+        43
+        78
+        57
+        45
+        57
+        76
+        43
+        43
+        76
+        """.trimIndent()
+
     @Test
     fun testPart1_sample0() {
-        util.testPart1(
-            """
-            57
-            57
-            55
-            57
-            76
-            78
-            57
-            45
-            43
-            78
-            43
-            76
-            43
-            78
-            57
-            45
-            57
-            76
-            43
-            43
-            76
-            """.trimIndent(), "186276"
-        )
+        util.testPart1(sampleInput, "186276")
     }
 
     @Test
@@ -48,29 +49,7 @@ class Day01Test {
     @Test
     fun testPart2_sample0() {
         util.testPart2(
-            """
-            57
-            57
-            55
-            57
-            76
-            78
-            57
-            45
-            43
-            78
-            43
-            76
-            43
-            78
-            57
-            45
-            57
-            76
-            43
-            43
-            76
-            """.trimIndent(), "193050"
+            sampleInput, "193050"
         )
     }
 
