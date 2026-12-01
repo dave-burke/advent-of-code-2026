@@ -12,13 +12,37 @@ class Day01Test {
 
     @Test
     fun testPart1_sample0() {
-        util.testPart1("", "done")
+        util.testPart1(
+            """
+            57
+            57
+            55
+            57
+            76
+            78
+            57
+            45
+            43
+            78
+            43
+            76
+            43
+            78
+            57
+            45
+            57
+            76
+            43
+            43
+            76
+            """.trimIndent(), "186276"
+        )
     }
 
     @Test
     @Ignore
     fun testPart1() {
-        util.testPart1(inputForDay(1), "TODO")
+        util.testPart1(inputForDay(1), "52416072")
     }
 
     @Test
