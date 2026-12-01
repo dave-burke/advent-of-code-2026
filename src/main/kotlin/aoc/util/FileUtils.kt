@@ -37,8 +37,7 @@ private fun readInputFile(day: Int): String? {
     val fileName = "day${padded(day)}/$INPUT_FILE_NAME"
     return ClassLoader.getSystemResourceAsStream(fileName)
         ?.bufferedReader()
-        ?.readLines()
-        ?.joinToString()
+        ?.readAllAsString()
 }
 
 private fun downloadInputAndSave(day: Int): String {
