@@ -1,4 +1,4 @@
-package aoc
+package aoc.util
 
 import java.io.IOException
 import java.io.UncheckedIOException

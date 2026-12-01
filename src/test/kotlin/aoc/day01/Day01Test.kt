@@ -1,7 +1,7 @@
 package aoc.day01
 
 import aoc.AocTestUtil
-import aoc.inputForDay
+import aoc.util.inputForDay
 import kotlin.test.Ignore
 import kotlin.test.Test
 

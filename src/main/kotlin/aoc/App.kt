@@ -1,6 +1,7 @@
 package aoc
 
 import aoc.day01.Day01
+import aoc.util.inputForDay
 
 class App {
     private val days: Map<Int, Day> =
