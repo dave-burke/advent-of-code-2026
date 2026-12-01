@@ -18,6 +18,15 @@ object Day01 : Day {
     }
 
     override fun part2(input: String): String {
-        TODO("Not unlocked")
+        return input.lines()
+            .groupingBy { it }
+            .eachCount()
+            .asSequence()
+            .sortedBy { it.value }
+            .take(3)
+            .map { it.key }
+            .map { it.toInt() }
+            .reduce { a, b -> a * b }
+            .toString()
     }
 }
