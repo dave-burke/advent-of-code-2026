@@ -30,11 +30,11 @@ import aoc.Day
 
 object Day${ZERO_DAY}: Day {
 
-	override fun part1(input: List<String>): String {
+	override fun part1(input: String): String {
 	    TODO(\"Not started\")
 	}
 
-	override fun part2(input: List<String>): String {
+	override fun part2(input: String): String {
 	    TODO(\"Not unlocked\")
 	}
 
@@ -51,7 +51,7 @@ if [[ ! -r "${TEST_SOURCE}" ]]; then
 	echo "package aoc.day${ZERO_DAY}
 
 import aoc.AocTestUtil
-import aoc.inputForDay
+import aoc.util.inputForDay
 import kotlin.test.Test
 import kotlin.test.Ignore
 import kotlin.test.assertEquals
@@ -63,7 +63,7 @@ class Day${ZERO_DAY}Test {
 
 	@Test
 	fun testPart1_sample0() {
-		util.testPart1(listOf(\"\"), \"\")
+		util.testPart1(\"\", \"\")
 	}
 
 	@Test
@@ -75,7 +75,7 @@ class Day${ZERO_DAY}Test {
 	@Test
 	@Ignore
 	fun testPart2_sample0() {
-		util.testPart2(listOf(\"\"), \"TODO\")
+		util.testPart2(\"\", \"TODO\")
 	}
 
 	@Test
