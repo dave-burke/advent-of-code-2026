@@ -26,15 +26,17 @@ class Day02Test {
     }
 
     @Test
-    @Ignore
     fun testPart2_sample0() {
-        util.testPart2("", "TODO")
+        util.testPart2("rybryb", "32")
+        util.testPart2("vrvbvg", "33")
+        util.testPart2("groovyyoyo", "55")
+        util.testPart2("roygbvroygbvroygbv", "103")
     }
 
     @Test
     @Ignore
     fun testPart2() {
-        util.testPart2(inputForDay(2), "TODO")
+        util.testPart2(inputForDay(2), "5851")
     }
 
 }

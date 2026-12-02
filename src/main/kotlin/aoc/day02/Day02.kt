@@ -17,8 +17,7 @@ object Day02 : Day {
         var pos = 0
         var total = 0
         for (c in input.toCharArray()) {
-            val dest = charMap[c]
-            check(dest != null) { "invalid char $c" }
+            val dest = charMap.getValue(c)
             val dist = if (dest <= pos) (dest + 6) - pos else dest - pos
             total += dist
             pos = dest
@@ -27,7 +26,14 @@ object Day02 : Day {
     }
 
     override fun part2(input: String): String {
-        TODO("Not unlocked")
+        val order = "rvbgyo".toCharArray()
+        val sorted = input.toCharArray()
+            .sortedWith { pos, dest ->
+                order.indexOf(pos) - order.indexOf(dest)
+            }
+            .joinToString("")
+        println(sorted)
+        return part1(sorted)
     }
 
 }
