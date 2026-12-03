@@ -28,7 +28,23 @@ object Day03 : Day {
     }
 
     override fun part2(input: String): String {
-        TODO("Not unlocked")
+        val grid = Grid(input)
+        val trees = grid.findAll { it == '#' }
+        var results = 0
+        trees.forEach { topLeft ->
+            trees.filter { (row, col) ->
+                row >= topLeft.row && col > topLeft.col
+            }.forEach { topRight ->
+                val [down, right] = topRight - topLeft
+                val inverse = Point(right, -down)
+                val bottomLeft = topLeft + inverse
+                val bottomRight = topRight + inverse
+                if (grid[bottomLeft] == '#' && grid[bottomRight] == '#') {
+                    results++
+                }
+            }
+        }
+        return results.toString()
     }
 
 }

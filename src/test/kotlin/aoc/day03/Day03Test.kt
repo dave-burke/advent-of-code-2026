@@ -139,15 +139,113 @@ class Day03Test {
     }
 
     @Test
-    @Ignore
-    fun testPart2_sample0() {
-        util.testPart2("", "TODO")
+    fun `part2 sample 1 has 1 squares`() {
+        val input = """
+            #...#
+            .....
+            .....
+            .....
+            #...#
+            """.trimIndent()
+        util.testPart2(input, "1")
+    }
+
+    @Test
+    fun `part2 sample 2 has 1 squares`() {
+        val input = """
+            .#...
+            ....#
+            .....
+            #....
+            ...#.
+            """.trimIndent()
+        util.testPart2(input, "1")
+    }
+
+    @Test
+    fun `part2 sample 3 has 1 squares`() {
+        val input = """
+            ..#..
+            .....
+            #...#
+            .....
+            ..#..
+            """.trimIndent()
+        util.testPart2(input, "1")
+    }
+
+    @Test
+    fun `part2 sample 4 has 1 squares`() {
+        val input = """
+            ....#..
+            .......
+            #......
+            .......
+            ......#
+            .......
+            ..#....
+            """.trimIndent()
+        util.testPart2(input, "1")
+    }
+
+    @Test
+    fun `part2 sample 5 has 6 squares`() {
+        val input = """
+            #..#..#
+            .......
+            .......
+            #..#..#
+            .......
+            .......
+            #..#..#
+            """.trimIndent()
+        util.testPart2(input, "6")
+    }
+
+    @Test
+    fun `part2 sample 6 has 6 squares`() {
+        val input = """
+            ..#....
+            ....#..
+            .#....#
+            ...#...
+            #....#.
+            ..#....
+            ....#..
+            """.trimIndent()
+        util.testPart2(input, "6")
+    }
+
+    @Test
+    fun `part2 sample 7 has 5 squares`() {
+        val input = """
+            #.###
+            .##.#
+            ##.##
+            .#.#.
+            .##.#
+            """.trimIndent()
+        util.testPart2(input, "5")
+    }
+
+    @Test
+    fun `part2 sample 8 has 196 squares`() {
+        val input = """
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            #######
+            """.trimIndent()
+        util.testPart2(input, "196")
     }
 
     @Test
     @Ignore
     fun testPart2() {
-        util.testPart2(inputForDay(3), "TODO")
+        util.testPart2(inputForDay(3), "1929")
     }
 
 }
