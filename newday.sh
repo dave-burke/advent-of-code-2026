@@ -18,7 +18,7 @@ PUZZLE_FILE="${PUZZLE_DIR}/puzzle.txt"
 mkdir -pv "${PUZZLE_DIR}"
 
 if [[ ! -r "${PUZZLE_FILE}" ]]; then
-	curl "https://adventofcode.com/${YEAR}/day/${DAY}" | pandoc -f html -t markdown_github >"${PUZZLE_FILE}"
+	./get_puzzle_text.sh "${DAY}"
 fi
 
 DAY_SOURCE="${SRC_DIR}/Day${ZERO_DAY}.kt"
