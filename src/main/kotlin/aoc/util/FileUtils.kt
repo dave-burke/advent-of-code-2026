@@ -26,7 +26,7 @@ val MAIN_PATH: Path = Path.of("src/main/")
 const val INPUT_FILE_NAME = "input.txt"
 
 fun inputForDay(day: Int): String {
-    return readInputFile(day) ?: downloadInputAndSave(day)
+    return (readInputFile(day) ?: downloadInputAndSave(day)).trimEnd()
 }
 
 private fun padded(day: Int): String {
@@ -38,7 +38,6 @@ private fun readInputFile(day: Int): String? {
     return ClassLoader.getSystemResourceAsStream(fileName)
         ?.bufferedReader()
         ?.readAllAsString()
-        ?.trimEnd()
 }
 
 private fun downloadInputAndSave(day: Int): String {
