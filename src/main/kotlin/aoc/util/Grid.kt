@@ -33,6 +33,18 @@ class Grid(input: String) {
         return null
     }
 
+    fun findAll(predicate: (Char) -> Boolean): List<Point> {
+        val results = mutableListOf<Point>()
+        for ([rowIndex, row] in rows.withIndex()) {
+            for ([colIndex, colValue] in row.withIndex()) {
+                if (predicate(colValue)) {
+                    results.add(Point(rowIndex, colIndex))
+                }
+            }
+        }
+        return results.toList()
+    }
+
     fun neighbors4(p: Point): List<Point> = listOf(
         p.go(Direction.UP),
         p.go(Direction.RIGHT),

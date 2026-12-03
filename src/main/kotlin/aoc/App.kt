@@ -2,6 +2,7 @@ package aoc
 
 import aoc.day01.Day01
 import aoc.day02.Day02
+import aoc.day03.Day03
 import aoc.util.inputForDay
 
 class App {
@@ -9,6 +10,7 @@ class App {
         mapOf(
             1 to Day01,
             2 to Day02,
+            3 to Day03,
         )
 
     fun exec(day: Int = 1, part: Int = 1): String {
