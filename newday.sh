@@ -24,9 +24,14 @@ PUZZLE_FILE="${PUZZLE_DIR}/puzzle.txt"
 mkdir -pv "${PUZZLE_DIR}"
 
 if [[ ! -r "${PUZZLE_FILE}" || "${PART}" == "2" ]]; then
-	curl "https://adventofcode.com/${YEAR}/day/${DAY}" --compressed \
+	curl "https://adventofcode.com/${YEAR}/day/${DAY}" --compressed --fail \
 		-H "Cookie: $(cat ${COOKIE_FILE})" |
 		pandoc -f html -t gfm >"${PUZZLE_FILE}"
+fi
+INPUT_FILE="${PUZZLE_DIR}/input.txt"
+if [[ ! -r "${INPUT_FILE}" ]]; then
+	curl "https://adventofcode.com/${YEAR}/day/${DAY}/input" --compressed --fail \
+		-H "Cookie: $(cat ${COOKIE_FILE})" >"${INPUT_FILE}"
 fi
 
 DAY_SOURCE="${SRC_DIR}/Day${ZERO_DAY}.kt"
