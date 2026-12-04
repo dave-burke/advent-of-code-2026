@@ -15,16 +15,27 @@ object Day03 : Day {
             grid[topLeft + Point(len, 0)], // bottom left
         ).all { it == '#' }
 
-    private fun findSquares(grid: Grid, topLeft: Point): List<Int> =
+    private fun countSquares(grid: Grid, topLeft: Point): Int =
         grid.ray(topLeft, Direction.RIGHT)
             .filterIndexed { i, topRight -> isSquare(grid, topLeft, (topRight - topLeft).col) }
-            .map { topRight -> (topRight - topLeft).row }
+            .size
 
     override fun part1(input: String): String {
         val grid = Grid(input)
         return grid.findAll { it == '#' }
-            .sumOf { findSquares(grid, it).size }
+            .sumOf { countSquares(grid, it) }
             .toString()
+    }
+
+    private fun isValidTopRight(topLeft: Point, topRightCandidate: Point) =
+        topRightCandidate.row >= topLeft.row && topRightCandidate.col > topLeft.col
+
+    private fun isTopOfSquare(grid: Grid, topLeft: Point, topRight: Point): Boolean {
+        val [down, right] = topRight - topLeft
+        val clockwiseOffset = Point(right, -down)
+        val bottomLeft = topLeft + clockwiseOffset
+        val bottomRight = topRight + clockwiseOffset
+        return grid[bottomLeft] == '#' && grid[bottomRight] == '#'
     }
 
     override fun part2(input: String): String {
@@ -32,17 +43,9 @@ object Day03 : Day {
         val trees = grid.findAll { it == '#' }
         var results = 0
         trees.forEach { topLeft ->
-            trees.filter { (row, col) ->
-                row >= topLeft.row && col > topLeft.col
-            }.forEach { topRight ->
-                val [down, right] = topRight - topLeft
-                val inverse = Point(right, -down)
-                val bottomLeft = topLeft + inverse
-                val bottomRight = topRight + inverse
-                if (grid[bottomLeft] == '#' && grid[bottomRight] == '#') {
-                    results++
-                }
-            }
+            results += trees
+                .filter { tree -> isValidTopRight(topLeft, tree) }
+                .count { topRight -> isTopOfSquare(grid, topLeft, topRight) }
         }
         return results.toString()
     }
