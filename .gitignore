@@ -7,6 +7,7 @@ kls_database.db
 # Ignore Gradle build output directory
 build
 bin
+.kotlin
 
 # Eclipse project files
 .classpath
