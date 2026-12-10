@@ -23,6 +23,7 @@ object Day04 : Day {
         if (validChars.size < 2) return "r"
         val counter = Counter(validChars.toCharArray())
         for (len in 1..barcode.length) {
+            println("Testing patterns of length $len")
             val result =
                 counter.asSequence()
                     .takeWhile { it.value.size <= len }
@@ -40,7 +41,11 @@ object Day04 : Day {
     }
 
     override fun part2(input: String): String {
-        TODO("Not unlocked")
+        val barcode = input.lines().joinToString("")
+        println("Finding patterns for $barcode")
+        val pattern = findPattern(barcode)
+        println("Found $pattern")
+        return pattern.length.toString()
     }
 
 }
