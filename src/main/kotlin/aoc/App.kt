@@ -4,6 +4,7 @@ import aoc.day01.Day01
 import aoc.day02.Day02
 import aoc.day03.Day03
 import aoc.day04.Day04
+import aoc.day05.Day05
 import aoc.util.inputForDay
 
 class App {
@@ -13,6 +14,7 @@ class App {
             2 to Day02,
             3 to Day03,
             4 to Day04,
+            5 to Day05,
         )
 
     fun exec(day: Int = 1, part: Int = 1): String {
