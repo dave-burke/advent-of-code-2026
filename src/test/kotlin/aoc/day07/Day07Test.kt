@@ -34,12 +34,6 @@ class Day07Test {
 
     @Test
     @Ignore
-    fun testPart2_sample0() {
-        util.testPart2("", "TODO")
-    }
-
-    @Test
-    @Ignore
     fun testPart2() {
         util.testPart2(inputForDay(7), "TODO")
     }

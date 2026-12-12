@@ -37,6 +37,7 @@ object Day07 : Day {
      */
     private data class FromFact(override val subject: String, val distance: Point, val reference: String) : Fact {
         override fun toString() = "$subject is $distance from $reference"
+        operator fun unaryMinus() = FromFact(reference, Point(-distance.row, -distance.col), subject)
     }
 
     private object FromFactParser : FactParser {
@@ -61,6 +62,12 @@ object Day07 : Day {
     private data class BetweenFact(override val subject: String, val referenceOne: String, val referenceTwo: String) :
         Fact {
         override fun toString() = "$subject is between $referenceOne and $referenceTwo"
+
+        // one subject two
+        fun extensionFacts() = listOf(
+            ExtendsFact(referenceOne, referenceTwo, subject),
+            ExtendsFact(referenceTwo, referenceOne, subject),
+        )
     }
 
     private object BetweenFactParser : FactParser {
@@ -72,12 +79,16 @@ object Day07 : Day {
         }
     }
 
+    private data class ExtendsFact(override val subject: String, val referenceOne: String, val referenceTwo: String) :
+        Fact
+
     private val parsers = listOf(AtFactParser, FromFactParser, BetweenFactParser)
 
     private fun factPreference(fact: Fact): Int = when (fact) {
-        is AtFact -> 2
+        is AtFact -> 0
         is FromFact -> 1
-        is BetweenFact -> 0
+        is BetweenFact -> 2
+        is ExtendsFact -> 3
     }
 
     private fun valBetween(a: Int, b: Int) = min(a, b) + (abs(a - b) / 2)
@@ -88,25 +99,38 @@ object Day07 : Day {
         return Point(row, col)
     }
 
-    private fun search(destination: String, facts: Map<String, List<Fact>>): Point? {
-        //println("Searching for $destination")
+    private fun search(destination: String, facts: Map<String, List<Fact>>, searched: Set<String> = setOf()): Point? {
+        println("Searching for $destination")
+        if (destination in searched) {
+            println("Loop detected searching for $destination again.")
+            return null
+        }
         val relevantFacts = facts[destination] ?: return null
+        val newSearched = searched + destination
 
-        return relevantFacts.firstNotNullOf { fact ->
-            //println("\t$fact")
+        return relevantFacts.firstNotNullOfOrNull { fact ->
+            println("\t$fact")
             val result = when (fact) {
                 is AtFact -> fact.coordinates
                 is BetweenFact -> {
-                    val refOne = search(fact.referenceOne, facts)
-                        ?: throw IllegalStateException("Could nto find ${fact.referenceOne}")
-                    val refTwo = search(fact.referenceTwo, facts)
-                        ?: throw IllegalStateException("Could nto find ${fact.referenceTwo}")
+                    val refOne = search(fact.referenceOne, facts, newSearched)
+                        ?: return null
+                    val refTwo = search(fact.referenceTwo, facts, newSearched)
+                        ?: return null
                     pointBetween(refOne, refTwo)
                 }
 
-                is FromFact -> search(fact.reference, facts)?.plus(fact.distance)
+                is FromFact -> search(fact.reference, facts, newSearched)?.plus(fact.distance)
+                is ExtendsFact -> {
+                    val (subject, referenceOne, referenceTwo) = fact
+                    val p1 = search(referenceOne, facts, newSearched) ?: return null
+                    val p2 = search(referenceTwo, facts, newSearched) ?: return null
+                    val row = p2.row + (p2.row - p1.row)
+                    val col = p2.col + (p2.col - p1.col)
+                    Point(row, col)
+                }
             }
-            //println("$destination is at $result")
+            println("$destination is at $result")
             result
         }
     }
@@ -121,7 +145,25 @@ object Day07 : Day {
     }
 
     override fun part2(input: String): String {
-        TODO("Not unlocked")
+        val lines = input.lines()
+        val facts = mutableListOf<Fact>()
+        for (line in lines) {
+            val fact = parsers.firstNotNullOf { p -> p.parseOrNull(line) }
+            facts.add(fact)
+            if (fact is FromFact) {
+                facts.add(-fact)
+            }
+            if (fact is BetweenFact) {
+                facts.addAll(fact.extensionFacts())
+            }
+        }
+        val factsByLocation = facts
+            .groupBy { fact -> fact.subject }
+            .mapValues { entry ->
+                entry.value.sortedBy { factPreference(it) }
+            }
+        val (row, col) = search("X", factsByLocation) ?: throw IllegalStateException("Failed to find X")
+        return "${row},${col}"
     }
 
 }
