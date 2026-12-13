@@ -29,9 +29,14 @@ class Day08Test {
     }
 
     @Test
-    @Ignore
     fun testPart2_sample0() {
-        util.testPart2("", "TODO")
+        util.testPart2(
+            """
+            Seed: abcde
+            Password start: 60
+            Password length: 8
+            """.trimIndent(), "edebcaac"
+        )
     }
 
     @Test
